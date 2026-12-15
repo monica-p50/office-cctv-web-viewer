@@ -164,3 +164,15 @@ Ideas for the future: two-factor login for admins, offline-camera alerts, and an
 ## Tech stack
 
 Node.js, Express, WebRTC, go2rtc, ffmpeg, WireGuard, nginx, systemd, Ubuntu
+
+## What I learned
+
+- **Measure before you size.** I first estimated storage from typical bitrates. Checking real 24-hour totals gave a different number (about 8 to 10 GB a day for six cameras), and per-camera use ranged from under 0.5 GB for a quiet infrared scene to 4 GB for a busy room.
+- **Use sub-streams for recording.** Copying the low-resolution stream without re-encoding keeps CPU use near zero and storage small, at the cost of lower resolution.
+- **Browsers only play H.264.** Cameras set to H.265 gave a black tile until their streams were changed. Testing each URL with `ffprobe` before adding it saved a lot of guessing.
+- **Check that a camera has a picture, not only a stream.** One analog channel recorded the DVR's "no video" screen for days. The recorder was healthy, but the content was useless.
+- **Retention needs several limits.** Age alone is not enough. Combining an age limit, a size cap and a free-space reserve means recordings can never fill a shared disk.
+- **Patches can undo each other.** Re-running an earlier patch script would have turned off the local RTSP port the recorders use. I now keep one source of truth for configuration and generate the stream config from it.
+- **Keep secrets out of version control.** Setup scripts held camera logins, so the repository is built only from the final application files, with an example config and a `.gitignore`, and a scan for secrets before every push.
+- **Private tunnels beat open ports.** Reaching cameras only through WireGuard means no camera port is exposed. Remote cameras can join through a small relay device instead of a port forward.
+- **Operations matter as much as code.** Status checks, clear failure messages and a written runbook make the system something another person can run.
