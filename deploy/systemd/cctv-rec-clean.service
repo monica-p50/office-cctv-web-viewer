@@ -1,0 +1,9 @@
+[Unit]
+Description=Office CCTV - delete old VPS recordings
+
+[Service]
+Type=oneshot
+User=cctv
+Group=cctv
+ExecStart=/opt/cctv/bin/cctv-rec-clean.sh
+Nice=15

@@ -1,0 +1,20 @@
+[Unit]
+Description=Office CCTV - go2rtc stream server
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+User=cctv
+Group=cctv
+WorkingDirectory=/opt/cctv/app
+ExecStart=/opt/cctv/bin/go2rtc -config /opt/cctv/app/go2rtc.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/cctv/app
+
+[Install]
+WantedBy=multi-user.target

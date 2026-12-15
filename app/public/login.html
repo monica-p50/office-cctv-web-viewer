@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Office CCTV</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+  <form id="f" class="login-card" autocomplete="on">
+    <div class="brand big">Office <span>CCTV</span></div>
+    <label>Username<input name="username" autocomplete="username" required autofocus></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+    <p id="msg" class="msg" role="alert"></p>
+  </form>
+<script>
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.textContent = '';
+  const fd = new FormData(e.target);
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: fd.get('username'), password: fd.get('password') }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) location.href = '/'; else msg.textContent = j.error || 'Sign in failed';
+  } catch { msg.textContent = 'Server not reachable'; }
+});
+</script>
+</body>
+</html>

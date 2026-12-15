@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office CCTV</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<header>
+  <div class="brand">Office <span>CCTV</span></div>
+  <nav id="nav">
+    <button data-view="live" class="active">Live</button>
+    <button data-view="pb">Playback</button>
+    <button data-view="status">Status</button>
+    <button data-view="admin" id="navAdmin" hidden>Admin</button>
+  </nav>
+  <div class="who"><span id="who"></span>
+    <button class="ghost" id="btnPw">Password</button>
+    <button class="ghost" id="btnLogout">Logout</button>
+  </div>
+</header>
+
+<main>
+  <!-- LIVE -->
+  <section id="v-live">
+    <div class="bar">
+      <span class="muted">Layout</span>
+      <button class="seg-btn" data-cols="1">1</button>
+      <button class="seg-btn" data-cols="2">2×2</button>
+      <button class="seg-btn" data-cols="3">3×3</button>
+      <span class="muted small">Click a camera to enlarge</span>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="single" class="single" hidden>
+      <div class="bar"><button id="btnBack">← Back to grid</button><strong id="singleName"></strong></div>
+      <div class="tile big"><video id="singleVideo" muted autoplay playsinline></video><div class="st" id="singleSt">connecting…</div></div>
+    </div>
+  </section>
+
+  <!-- PLAYBACK -->
+  <section id="v-pb" hidden>
+    <div class="panel">
+      <div class="row">
+        <label>Camera<select id="pbCam"></select></label>
+        <label>Date<input type="date" id="pbDate"></label>
+        <button id="btnSearch">Search recordings</button>
+      </div>
+      <div id="pbList" class="seglist muted">Pick a camera and date, then search.</div>
+      <div class="row">
+        <label>Start time (24-hour)<input id="pbTime" value="09:00:00" placeholder="HH:MM:SS" maxlength="8" inputmode="numeric" style="width:110px"></label>
+        <label>End time (24-hour)<input id="pbEnd" placeholder="HH:MM:SS (optional)" maxlength="8" inputmode="numeric" style="width:150px"></label>
+        <button id="btnPlay">▶ Play</button>
+        <button id="btnStop" class="ghost">■ Stop</button>
+        <button id="btnClip" class="ghost">⬇ Save start → end as MP4</button>
+      </div>
+      <div class="row" style="margin-top:-4px"><span id="pbMsg" class="muted"></span><span id="clipMsg" class="muted small"></span></div>
+      <div class="tile big"><video id="pbVideo" muted autoplay playsinline controls></video><div class="st" id="pbSt" hidden></div></div>
+    </div>
+    <div class="panel">
+      <h3>Clips <span class="muted small">(kept for 24 hours)</span></h3>
+      <table class="tbl"><thead><tr><th>Camera</th><th>Start</th><th>Minutes</th><th>Status</th><th></th></tr></thead><tbody id="clipRows"></tbody></table>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="v-status" hidden>
+    <div class="panel">
+      <h3>Recorder <span id="dvrState"></span></h3>
+      <p id="dvrNote" class="muted small"></p>
+      <table class="tbl"><thead><tr><th>Camera</th><th>Status</th><th>Watching now</th><th id="recHead" hidden>VPS recording</th></tr></thead><tbody id="statusRows"></tbody></table>
+      <p class="muted small">Checked every 30 seconds. Analog cameras show "On recorder" while the DVR is online.</p>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" hidden>
+    <div class="panel">
+      <h3>Users</h3>
+      <table class="tbl"><thead><tr><th>User</th><th>Role</th><th>Cameras</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table>
+      <h4>Add user</h4>
+      <form id="addUser" class="row wrap">
+        <label>Username<input name="username" required></label>
+        <label>Password<input name="password" type="password" minlength="8" required></label>
+        <label>Role<select name="role"><option value="viewer">Viewer</option><option value="admin">Admin (all cameras)</option></select></label>
+        <div id="addCams" class="cams"></div>
+        <button type="submit">Add user</button>
+        <span id="addMsg" class="muted small"></span>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Access log <button class="ghost small" id="btnLog">Refresh</button></h3>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="logRows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <p id="dlgMsg" class="msg"></p>
+    <div class="row end"><button value="cancel" class="ghost" formnovalidate>Cancel</button><button value="ok" id="dlgOk">Save</button></div>
+  </form>
+</dialog>
+
+<script src="/static/app.js?v=4"></script>
+</body>
+</html>

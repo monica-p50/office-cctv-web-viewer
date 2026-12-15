@@ -1,0 +1,11 @@
+config.json
+go2rtc.yaml
+data/
+clips/
+rec/
+node_modules/
+*.bak.*
+*.key
+wg*.conf
+.env
+*.log

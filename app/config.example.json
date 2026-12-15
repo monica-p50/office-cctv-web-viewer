@@ -1,0 +1,42 @@
+{
+  "port": 3100,
+  "publicIP": "YOUR_VPS_IP",
+  "sessionSecret": "generate with: openssl rand -hex 32",
+  "cookieSecure": true,
+  "playbackWidth": 1280,
+  "maxClipMinutes": 30,
+  "maxPlayback": 2,
+  "recordSource": "vps",
+  "recDir": "/opt/cctv/rec",
+  "recDays": 3,
+  "recMaxGB": 90,
+  "recMinFreeGB": 20,
+  "dvr": {
+    "host": "DVR_IP",
+    "httpPort": 80,
+    "rtspPort": 554,
+    "user": "webview",
+    "pass": "CHANGE_ME"
+  },
+  "cameras": [
+    {
+      "id": "a1",
+      "name": "A1 - Camera 01",
+      "live": "102",
+      "track": "101"
+    },
+    {
+      "id": "d1",
+      "name": "D1 - Wi-Fi camera",
+      "live": "902",
+      "track": "901",
+      "ip": "CAMERA_IP",
+      "direct": "rtsp://USER:PASSWORD@CAMERA_IP:554/Streaming/Channels/102"
+    },
+    {
+      "id": "d2",
+      "name": "D2 - Remote camera",
+      "direct": "rtsp://10.10.20.2:8554/d2"
+    }
+  ]
+}

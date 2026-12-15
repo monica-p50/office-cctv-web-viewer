@@ -1,0 +1,23 @@
+[Unit]
+Description=Office CCTV - web app
+After=network-online.target cctv-go2rtc.service
+Wants=cctv-go2rtc.service
+
+[Service]
+User=cctv
+Group=cctv
+WorkingDirectory=/opt/cctv/app
+Environment=NODE_ENV=production
+Environment=TZ=Asia/Kolkata
+Environment=PATH=/opt/cctv/node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/cctv/node/bin/node /opt/cctv/app/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/cctv/app
+
+[Install]
+WantedBy=multi-user.target

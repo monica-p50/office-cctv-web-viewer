@@ -1,0 +1,13 @@
+{
+  "name": "office-cctv-web-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CCTV web viewer for the office Hikvision DVR (live view, playback, clips, users)",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-session": "^2.1.0",
+    "express": "^4.21.2"
+  }
+}
