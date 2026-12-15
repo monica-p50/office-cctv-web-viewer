@@ -83,8 +83,17 @@ deploy/
    systemctl enable --now cctv-go2rtc cctv-web cctv-rec-clean.timer
    systemctl enable --now cctv-rec@<camera-id>     # one per camera
    ```
-5. Create the first admin user (bcrypt hash in `data/users.json`) and set up the nginx site with a Let's Encrypt certificate.
-
+5. Create the first admin user. This writes a bcrypt hash to `data/users.json`:
+   ```bash
+   cd /opt/cctv/app
+   ADMIN_USER=admin ADMIN_PASS='choose-a-strong-password' node -e '
+     const b=require("bcryptjs"),fs=require("fs");
+     fs.mkdirSync("data",{recursive:true});
+     fs.writeFileSync("data/users.json",JSON.stringify({users:[{username:process.env.ADMIN_USER,hash:b.hashSync(process.env.ADMIN_PASS,12),role:"admin",cams:[],ver:0}]},null,2),{mode:0o600});'
+   chown cctv:cctv data/users.json
+   ```
+6. Set up the nginx site from `deploy/nginx/` with a Let's Encrypt certificate, then open the site and sign in..
+   
 ## Configuration
 
 Key options in `config.json`:
