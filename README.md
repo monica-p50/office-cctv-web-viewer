@@ -149,7 +149,17 @@ Ideas for the future: two-factor login for admins, offline-camera alerts, and an
 
 ## Screenshots
 
-Screenshots go in `docs/` (with faces and room details hidden).
+**Live view** (3x3 grid, click a camera to enlarge)
+
+![Live view](/live-view.png)
+
+**Playback** (pick a camera, date and 5-minute slot, then play or save as MP4)
+
+![Playback](/playback.png)
+
+**Status** (camera health, recording state and disk usage)
+
+![Status](/status.png)
 
 ## Tech stack
 
