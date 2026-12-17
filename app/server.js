@@ -486,6 +486,41 @@ app.delete('/api/admin/users/:u', needAdmin, (req, res) => {
   audit(req, 'user_deleted', { target: u.username });
   res.json({ ok: true });
 });
+// ---- add camera (admin only) ----
+const CAM_CFG = path.join(__dirname, 'config.json');
+const CAM_TRIGGER = path.join(__dirname, 'apply.trigger');
+function validRtsp(u) {
+  if (typeof u !== 'string' || u.length > 300 || /[\s'"`\\;|&$<>#]/.test(u)) return false;
+  let x; try { x = new URL(u); } catch (e) { return false; }
+  if (x.protocol !== 'rtsp:') return false;
+  const m = x.hostname.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/); if (!m) return false;
+  const a = +m[1], b = +m[2];
+  return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+}
+app.get('/admin/cameras', needAdmin, (req, res) => res.sendFile(path.join(PUB, 'addcam.html')));
+app.post('/api/admin/cameras', needAdmin, express.json({ limit: '10kb' }), (req, res) => {
+  const b = req.body || {};
+  const id = String(b.id || '').toLowerCase().trim(), name = String(b.name || '').trim();
+  const live = String(b.live || '').trim(), track = String(b.track || '').trim(), direct = String(b.direct || '').trim();
+  const bad = m => res.status(400).json({ error: m });
+  if (!/^[a-z][a-z0-9]{0,11}$/.test(id)) return bad('ID: 1-12 lowercase letters or digits, starting with a letter');
+  if (!name || name.length > 60 || /[\u0000-\u001f]/.test(name)) return bad('Name: 1-60 characters');
+  if (!live && !direct) return bad('Give a DVR channel or a direct RTSP address');
+  if (live && (!/^\d{3,4}$/.test(live) || (track && !/^\d{3,4}$/.test(track)))) return bad('DVR channels must be 3-4 digits, for example 1202');
+  if (direct && !validRtsp(direct)) return bad('Direct address must be rtsp://user:password@private-IP:port/path. No spaces or # ; | & $ < > quotes; write & in a password as %26');
+  let cfg; try { cfg = JSON.parse(fs.readFileSync(CAM_CFG, 'utf8')); } catch (e) { return res.status(500).json({ error: 'Cannot read config' }); }
+  if (cfg.cameras.some(c => c.id === id)) return res.status(409).json({ error: 'That ID already exists' });
+  if (cfg.cameras.length >= 16) return bad('Limit of 16 cameras reached');
+  const cam = { id, name };
+  if (live) { cam.live = live; cam.track = track || live.slice(0, -1) + '1'; }
+  if (direct) cam.direct = direct;
+  cfg.cameras.push(cam);
+  const tmp = CAM_CFG + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(cfg, null, 2), { mode: 0o600 }); fs.renameSync(tmp, CAM_CFG);
+  fs.writeFileSync(CAM_TRIGGER, String(Date.now()));
+  audit(req, 'camera_add', { id, name });
+  res.json({ ok: true });
+});
 app.get('/api/admin/log', needAdmin, (req, res) => {
   let text = '';
   try {

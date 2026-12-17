@@ -1,0 +1,6 @@
+[Unit]
+Description=Watch for CCTV camera changes
+[Path]
+PathChanged=/opt/cctv/app/apply.trigger
+[Install]
+WantedBy=multi-user.target

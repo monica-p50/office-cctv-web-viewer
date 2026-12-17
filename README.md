@@ -14,6 +14,7 @@ A self-hosted web app for watching and reviewing office CCTV from a browser. It 
 - **Access log** of logins and actions (admin only)
 - **Automatic retention:** recordings are deleted after N days, capped by size, and the disk always keeps free space for other services
 - **Backup streams:** Wi-Fi cameras fall back to their own stream if the DVR stops answering
+- **Add camera form** (admin): add a camera from the browser at `/admin/cameras`
 
 ## Architecture
 
@@ -120,6 +121,12 @@ Key options in `config.json`:
 4. Assign the camera to viewer accounts in the Admin page.
 
 For a camera with no DVR channel, leave `live` out and set only `direct`. For a camera on another network, run WireGuard and go2rtc on a small device there and point `direct` at it.
+
+## Adding a camera from the browser
+
+Admins open `/admin/cameras`, fill in an ID, a name, and a DVR channel or a direct `rtsp://` address. The app checks the input, saves it to `config.json` and touches `apply.trigger`. A systemd path unit then runs a fixed root-owned script (`deploy/cctv-apply.sh`) that regenerates the stream list, restarts go2rtc, enables the recorder and restarts the web app.
+
+The web app never runs code as root. Only `rtsp://` addresses to private IPs are accepted, and characters that could change a stream source are refused.
 
 ## Storage sizing
 

@@ -1,0 +1,5 @@
+[Unit]
+Description=Apply CCTV camera changes
+[Service]
+Type=oneshot
+ExecStart=/opt/cctv/bin/cctv-apply.sh

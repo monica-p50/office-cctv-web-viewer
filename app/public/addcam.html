@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add camera</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/addcam.css"></head>
+<body><div class="wrap"><p><a href="/">&larr; Back to CCTV</a></p><h2>Add camera</h2>
+<form id="f" autocomplete="off">
+<label>ID (for example d4)<input id="id" required maxlength="12"></label>
+<label>Name on the website<input id="name" required maxlength="60"></label>
+<label>DVR sub-stream channel (for example 1202, optional)<input id="live" inputmode="numeric"></label>
+<label>DVR record channel (for example 1201, optional)<input id="track" inputmode="numeric"></label>
+<label>Direct RTSP address (optional if a DVR channel is given)<input id="direct" placeholder="rtsp://user:password@192.168.1.x:554/Streaming/Channels/102"></label>
+<button type="submit">Add camera</button><p id="msg"></p></form></div><script src="/static/addcam.js"></script></body></html>

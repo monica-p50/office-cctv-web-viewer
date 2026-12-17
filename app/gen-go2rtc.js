@@ -29,6 +29,7 @@ const out = [
 let direct = 0;
 for (const c of cfg.cameras) {
   const dvr = `${base}/Streaming/Channels/${c.live}`;
+  if (!c.live && c.direct) { out.push(`  ${c.id}: ${JSON.stringify(c.direct)}`); direct += 1; continue; }
   if (c.direct) {
     out.push(`  ${c.id}:`, `    - ${JSON.stringify(dvr)}`, `    - ${JSON.stringify(c.direct)}`);
     direct += 1;
