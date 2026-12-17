@@ -168,6 +168,14 @@ Ideas for the future: two-factor login for admins, offline-camera alerts, and an
 
 ![Status](/status.png)
 
+**Add camera** (admin form at `/admin/cameras`)
+
+![Add camera](/addcam.png)
+
+**Add camera** (admin form at `/admin/cameras`)
+
+![Add camera](/addcam.png)
+
 ## Tech stack
 
 Node.js, Express, WebRTC, go2rtc, ffmpeg, WireGuard, nginx, systemd, Ubuntu
